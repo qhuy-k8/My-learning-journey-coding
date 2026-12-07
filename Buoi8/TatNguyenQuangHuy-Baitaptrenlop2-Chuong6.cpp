@@ -4,7 +4,7 @@ int menu()
 {
 	int sel;
 	
-	printf("========== MENU ========== \n"); 
+	printf("========== MENU ========== \n");
 	printf("1. Tinh tong S = n + S(n-1) \n");
 	printf("2. In n dau * \n");
 	printf("3. Dem so chu so cua n \n");
@@ -40,24 +40,20 @@ void InSao(int n)
 
 int DemChuso(int n)
 {
-	if (n < 0)
-		n = -n;
-	
+	int dem;
+		
 	if (n < 10)
 		return 1;
-	return 1 + DemChuso(n / 10);
 	
+	return 1 + DemChuso(n / 10);
 }
 
 int UCLN(int a, int b)
 {
-	if (a < 0)
-		a = -a;
-	if (b < 0)
-		b = -b;
 	if (b == 0)
 		return a;
-	return UCLN(b,a%b) ;
+	
+	return UCLN(b, a % b);
 }
 
 int main()
@@ -80,18 +76,23 @@ int main()
 			printf("Nhap so luong sao ban muon in: "); scanf("%d", &n);
 			InSao(n);
 		}
+		
 		else if (sel == 3)
 		{
-			printf("Nhap so n: "); scanf("%d",&n);
+			printf("Nhap n = "); scanf("%d",&n);
 			kq = DemChuso(n);
-			printf("%d co %d chu so \n\n",n,kq);
+			printf("So chu so cua %d la: %d",n,kq);
+			printf("\n\n");
 		}
+		
 		else if (sel == 4)
 		{
-			printf("Nhap so a: "); scanf("%d",&a);
-			printf("Nhap so b: "); scanf("%d",&b);
+			printf("Nhap a = "); scanf("%d", &a);
+			printf("Nhap b = "); scanf("%d", &b);
+			
 			kq = UCLN(a,b);
-			printf("UCLN cua %d va %d la %d \n\n",a,b,kq);
+			printf("UCLN cua %d va %d la: %d",a,b,kq);
+			printf("\n\n");
 		}
 	}while(sel != 0);
 	
